@@ -1,0 +1,12 @@
+Sauce Demo QA Project
+
+This repository contains automated UI tests for the Sauce Demo site.
+
+Structure:
+- `Pages/` : Page object classes for login, products, and cart flows.
+- `Test/` : PyTest test files.
+- `conftest.py` : PyTest fixtures and configuration.
+
+Usage:
+1. Install dependencies.
+2. Run tests with `pytest`.
