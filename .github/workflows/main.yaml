@@ -1,19 +1,19 @@
-name: CI/CD Pipeline
+ame: CI/CD Pipeline
 
 on:
   push:
     branches:
       - 'master'
       - 'main'
-      - '**' # Triggers on all branches so students can see results
+      - '**' 
   pull_request:
     branches:
       - 'master'
       - 'main'
-  workflow_dispatch: # Allows you to run it manually for testing
+  workflow_dispatch: 
 
 permissions:
-  contents: write # Essential for creating the gh-pages branch
+  contents: write 
 
 jobs:
   test-and-deploy:
@@ -51,13 +51,13 @@ jobs:
         run: playwright install --with-deps
 
       - name: Run pytest suite
-        # Removed --headless to avoid 'unrecognized argument' errors (CI is headless by default)
-        run: pytest -p no:asyncio --alluredir=allure-results
-        continue-on-error: true # Ensures the pipeline keeps moving to report generation
+        # Pointing specifically to your 'Test/' folder to ensure discovery
+        run: pytest Test/ -p no:asyncio --alluredir=allure-results
+        continue-on-error: true 
 
       - name: Checkout gh-pages branch for Allure history
         if: always()
-        continue-on-error: true # Fixes the "Day 1" error if gh-pages doesn't exist yet
+        continue-on-error: true 
         uses: actions/checkout@v4
         with:
           ref: gh-pages
